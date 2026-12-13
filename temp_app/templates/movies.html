@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>ფილმების დაავალება</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 30px auto; }
+        li { margin: 6px 0; }
+        .movie { color: #555; }
+        section { margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    {% for heading, movie_list in sections %}
+    {% endfor %}
+
+    <section>
+        <h2>1. ყველა ფილმი ფასის ზრდადობით</h2>
+        {% for movie in all_movies %}
+            <li>{{ movie.title }} — {{ movie.ticket_price }} ₾</li>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>2. 5 ყველაზე იაფი ფილმი</h2>
+        {% for movie in cheapest_movies %}
+            <li>{{ movie.title }} — {{ movie.ticket_price }} ₾</li>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>3. რეიტინგი ≥ 8 და ხანგრძლივობა 2 საათზე მეტი</h2>
+        {% for movie in high_rated_long_movies %}
+            <li>{{ movie.title }} — რეიტინგი {{ movie.rating }}, {{ movie.duration }} წთ.</li>
+        {% empty %}<li>შედეგი არ მოიძებნა.</li>{% endfor %}
+    </section>
+
+    <section>
+        <h2>4. ფილმის დასახელება და რეჟისორი</h2>
+        {% for movie in titles_directors %}
+            <li>{{ movie.title }} — {{ movie.director }}</li>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>5. ფასი 20–80 ლარის ფარგლებში</h2>
+        {% for movie in price_range_movies %}
+            <li>{{ movie.title }} — {{ movie.ticket_price }} ₾</li>
+        {% empty %}<li>შედეგი არ მოიძებნა.</li>{% endfor %}
+    </section>
+
+    <section>
+        <h2>6. სათაური იწყება S-ით ან The-ით</h2>
+        {% for movie in s_or_the_movies %}
+            <li>{{ movie.title }}</li>
+        {% empty %}<li>შედეგი არ მოიძებნა.</li>{% endfor %}
+    </section>
+
+    <section>
+        <h2>7. ხანგრძლივობა &gt; 150 წთ. ან ფასი &lt; 30 ₾</h2>
+        {% for movie in long_or_cheap_movies %}
+            <li>{{ movie.title }} — {{ movie.duration }} წთ., {{ movie.ticket_price }} ₾</li>
+        {% empty %}<li>შედეგი არ მოიძებნა.</li>{% endfor %}
+    </section>
+
+    <section>
+        <h2>8. Fantasy რეიტინგით &gt; 8 ან რეჟისორი Christopher Nolan</h2>
+        {% for movie in fantasy_or_nolan_movies %}
+            <li>{{ movie.title }} — {{ movie.genre }}, {{ movie.director }}, რეიტინგი {{ movie.rating }}</li>
+        {% empty %}<li>შედეგი არ მოიძებნა.</li>{% endfor %}
+    </section>
+
+    <section>
+        <h2>9. რეიტინგი ფასზე მაღალია</h2>
+        {% for movie in rating_greater_than_price %}
+            <li>{{ movie.title }} — რეიტინგი {{ movie.rating }}, ფასი {{ movie.ticket_price }} ₾</li>
+        {% empty %}<li>ასეთი ფილმი არ მოიძებნა.</li>{% endfor %}
+    </section>
+
+    <section>
+        <h2>10. ყველა ფილმის ფასის 5 ლარით გაზრდა</h2>
+        <p>ღილაკზე დაჭერისას თითოეული ფილმის ფასი 5 ლარით გაიზრდება.</p>
+        <form method="post" action="{% url 'increase_prices' %}">
+            {% csrf_token %}
+            <button type="submit">ფასების გაზრდა</button>
+        </form>
+    </section>
+</body>
+</html>
